@@ -1,5 +1,4 @@
-import { useState, type SyntheticEvent } from 'react';
-import { createPortal } from 'react-dom';
+import { useState } from 'react';
 import { cn } from 'cn';
 
 const cutString = (str: string): string => {
@@ -32,6 +31,9 @@ const TasksPage = () => {
     const formData = new FormData(e.currentTarget);
     const task = formData.get('addTask') as string;
 
+    if(task === '')
+      return;
+    // TODO: make it not allowed to add 2 tasks with the same name
     setTaskDays((prev) =>
       prev.map((taskDay) =>
         (taskDay.day === day)
@@ -39,14 +41,20 @@ const TasksPage = () => {
           : taskDay
       )
     );
-
+    
     e.currentTarget.reset();
   }
 
-  const handleDeleteTask = (e: React.MouseEvent<HTMLButtonElement>, task: string) => {
+  const handleDeleteTask = (e: React.MouseEvent<HTMLButtonElement>, day: string, inputTask: string) => {
     e.preventDefault();
     
-
+    setTaskDays((prev) =>
+      prev.map((taskDay) =>
+        (taskDay.day === day)
+          ?  { ...taskDay, tasks: taskDay.tasks.filter((task) => task !== inputTask)}
+          : taskDay
+      )
+    );
   }
 
   return (
@@ -54,24 +62,25 @@ const TasksPage = () => {
       <div className='flex flex-wrap justify-center items-center gap-lg h-screen'>
         {taskDays.map((item, idx) => (
           <div 
-            className={cn(style.cards, (selectedCard === idx) ? 'fixed top-1/2 left-1/2 -translate-1/2 outline-1 outline-dashed scale-200 z-10 cursor-default' : 'hover:scale-105')}
+            className={cn(style.cards, (selectedCard === idx) ? 'fixed top-1/2 left-1/2 -translate-1/2 outline-1 outline-dashed scale-200 z-20 cursor-default' : 'hover:scale-105')}
             key={item.day} 
             onClick={() => setSelectedCard(idx)}
           >
             <h2 className='pb-lg text-2xl font-bold text-accent-foreground'>{item.day}</h2>
-            <ul className='h-70 text-lg overflow-x-visible overflow-y-auto scrollbar-none'>
+            <ul className='h-70 text-lg scrollbar-none'>
               {item.tasks.map((task) => (
                 <li 
-                  className='group/li relative flex justify-between items-center py-sm'
+                  className='group relative flex justify-between items-center py-sm'
                   key={task}
                 >
                   <span className={cn('text-wrap', (selectedCard !== null) && 'text-xs')}>{(selectedCard === null) ? cutString(task) : task}</span>
                   <img src='some/image.png' />
-                  <button
-                    className='absolute top-0 left-0
-                     hidden group-hover/li:block h-10 w-10 bg-amber-200'
-                    onClick={(e) => handleDeleteTask(e, task)}
-                  >Delete</button>
+                  <button 
+                    className={style.deleteButton}
+                    onClick={(e) => handleDeleteTask(e, item.day, task)} 
+                  >
+                    Delete
+                  </button>
                 </li>
               ))}
             </ul>
@@ -102,11 +111,20 @@ const style = {
     transition-[scale] ease-out duration-100
     cursor-pointer`,
   backdropBlurElement:
-    `hidden 
+    `hidden
     absolute top-0 left-0 
-    w-screen h-screen 
-    backdrop-blur-xs
-    z-5`
+    w-screen h-screen z-0
+    backdrop-blur-xs`,
+  deleteButton:
+  `absolute left-0 top-1/2
+  -translate-x-full -translate-y-1/2 group-hover:-translate-x-[120%]
+  h-5 w-10 z-5
+  rounded-xl
+  bg-destructive
+  text-[8px]
+  opacity-0 group-hover:opacity-100
+  invisible group-hover:visible 
+  transition-all ease-out duration-200`
 };
 
 export default TasksPage;
