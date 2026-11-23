@@ -26,12 +26,13 @@ const styles = {
     pb-4 
     h-full w-50 
     border-card border-10 rounded-4xl
+    shadow-lg
     bg-card
     -translate-y-1/2
     overflow-y-auto
     scrollbar-none
     group-hover:right-15
-    transition-[right] ease-[cubic-bezier(0.13,0.36,0.17,1.49)] duration-150`,
+    transition-[right] duration-150 ease-[cubic-bezier(0.13,0.36,0.17,1.49)]`,
   links: 
     `flex justify-center items-center
     w-30 h-30 shrink-0

@@ -9,7 +9,6 @@ import {
 import {
   Progress,
   ProgressLabel,
-  ProgressIndicator,
   ProgressValue,
 } from '../shadcn/components/ui/progress';
 
@@ -33,13 +32,13 @@ const TasksPage = () => {
               <div className='p-1'>
                 <Card className='outline-dashed outline-2'>
                   <CardContent className='h-200 w-full p-10'>
-                    {/* <h2 className='pb-4 text-4xl font-semibold'>{day}</h2> */}
                     <Progress className='flex w-full items-end gap-2' value={33}>
                       <ProgressLabel className='text-4xl font-semibold'>{day}</ProgressLabel>
                       <ProgressValue className='text-sm' />
                     </Progress>
                     <ul className='h-100 w-full overflow-y-auto scrollbar-none'>
                       {Array.from(Array(10)).map(() => (<li className='py-4 border-b text-lg'>
+                        <button className='bg-blue-500 w-10 h-10 hover:bg-blue-400' type='reset'></button>
                         <span>Make beeekfast</span>
                       </li>))}
                     </ul>
