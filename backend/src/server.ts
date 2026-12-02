@@ -12,7 +12,7 @@ const frontendPath = path.resolve(__dirname, '../frontend');
 
 app.use(express.static(frontendPath));
 
-app.get('/{*splat}', (_req, res) => {
+app.get('/{*splat}', (_, res) => {
   res.sendFile(path.join(frontendPath, 'index.html'));
 });
 
