@@ -1,17 +1,20 @@
-  services:
-    database:
-      image: postgres
-      container_name: tasking-database
-      ports:
-      - "5432:5432"
-      environment:
-        POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-        POSTGRES_DB: ${POSTGRES_DB}
+services:
+  database:
+    image: postgres
+    container_name: tasking-database
+    ports:
+    - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
 
-    server:
-      build: .
-      container_name: tasking-server
-      ports: 
-      - "8080:8080"
-      depends_on:
-      - database
+  server:
+    build: .
+    container_name: tasking-server
+    ports: 
+    - "8080:8080"
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    depends_on:
+    - database

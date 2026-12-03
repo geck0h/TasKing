@@ -11,7 +11,7 @@ import {
   ProgressLabel,
   ProgressValue,
 } from '../shadcn/components/ui/progress';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { IoCheckmarkCircleSharp, IoCloseCircle } from 'react-icons/io5';
 
 const daysOfWeek: string[] = [
@@ -24,8 +24,21 @@ const daysOfWeek: string[] = [
   'Sunday',
 ];
 
+type task = {
+  name: string,
+  id: number
+}
+
 const TasksPage = () => {
   const [isPressed, setIsPressed] = useState<boolean>(false);
+  const [tasks, setTasks] = useState<task[] | undefined>(undefined);
+
+  useEffect(() => {
+    fetch('http://localhost:8080/api/tasks')
+      .then(response => response.json())
+      .then(data => setTasks(data))
+      .catch(error => console.error('ERROR:', error));
+  }, []);
 
   return (
     <div className='flex justify-center items-center h-screen'>
@@ -41,13 +54,13 @@ const TasksPage = () => {
                       <ProgressValue className='text-sm' />
                     </Progress>
                     <ul className='h-10/12 w-full overflow-y-auto scrollbar-none'>
-                      {Array.from(Array(15)).map(() => (
-                      <li className='py-4 border-b text-lg'>
+                      {(tasks === undefined) ? '' : tasks.map((task) => (
+                      <li key={task.id} className='py-4 border-b text-lg'>
                         <button 
                           className='cursor-pointer'
                           onClick={() => setIsPressed(!isPressed)} 
                           type='reset'>{(isPressed) ? <IoCheckmarkCircleSharp className='w-10 h-10'/> : <IoCloseCircle className='w-10 h-10' />}</button>
-                        <span>Make beeekfast</span>
+                        <span>{task.name}</span>
                       </li>))}
                     </ul>
                   </CardContent>
