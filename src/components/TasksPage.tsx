@@ -14,7 +14,7 @@ import {
 import { useState, useEffect } from 'react';
 import { IoCheckmarkCircleSharp, IoCloseCircle } from 'react-icons/io5';
 
-const daysOfWeek: string[] = [
+const daysOfWeek = [
   'Monday',
   'Tuesday',
   'Wednesday',
@@ -24,13 +24,13 @@ const daysOfWeek: string[] = [
   'Sunday',
 ];
 
-type task = {
+interface task {
   name: string,
-  id: number
+  id: number,
+  is_checked: boolean
 }
 
 const TasksPage = () => {
-  const [isPressed, setIsPressed] = useState<boolean>(false);
   const [tasks, setTasks] = useState<task[] | undefined>(undefined);
 
   useEffect(() => {
@@ -39,6 +39,15 @@ const TasksPage = () => {
       .then(data => setTasks(data))
       .catch(error => console.error('ERROR:', error));
   }, []);
+
+  function determineCompletion(): number {
+    if (tasks!.length === 0) 
+      return 0;
+    
+    const completedTasks = tasks!.filter(task => task.is_checked).length;
+
+    return (completedTasks / tasks!.length) * 100;
+  }
 
   return (
     <div className='flex justify-center items-center h-screen'>
@@ -49,7 +58,7 @@ const TasksPage = () => {
               <div className='p-1'>
                 <Card className='outline-dashed outline-2'>
                   <CardContent className='h-200 w-full p-10'>
-                    <Progress className='flex w-full pb-2 items-end gap-2' value={33}>
+                    <Progress className='flex w-full pb-2 items-end gap-2' value={(tasks !== undefined) ? determineCompletion() : 100}>
                       <ProgressLabel className='text-4xl font-semibold'>{day}</ProgressLabel>
                       <ProgressValue className='text-sm' />
                     </Progress>
@@ -58,8 +67,7 @@ const TasksPage = () => {
                       <li key={task.id} className='py-4 border-b text-lg'>
                         <button 
                           className='cursor-pointer'
-                          onClick={() => setIsPressed(!isPressed)} 
-                          type='reset'>{(isPressed) ? <IoCheckmarkCircleSharp className='w-10 h-10'/> : <IoCloseCircle className='w-10 h-10' />}</button>
+                          type='reset'>{(task.is_checked) ? <IoCheckmarkCircleSharp className='w-10 h-10'/> : <IoCloseCircle className='w-10 h-10' />}</button>
                         <span>{task.name}</span>
                       </li>))}
                     </ul>
