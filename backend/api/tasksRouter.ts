@@ -3,14 +3,36 @@ import pool from '../src/db';
 
 const router = express.Router();
 
+router.use(express.json());
+
 router.get('/', async (_, res) => {
   try {
     const data = await pool.query('SELECT * FROM tasks');
     res.json(data.rows);
   } catch (error) {
     res.status(500).json({
-      error: 'Could not fetch tasks'
+      error: 'Database error'
     });
+  }
+});
+
+router.patch('/', async (req, res) => {
+  const { name, is_checked, day } = req.body;
+
+  try {
+    const result = await pool.query(
+      `UPDATE tasks
+       SET is_checked = $1
+       WHERE name = $2 AND day = $3
+       RETURNING *`,
+      [is_checked, name, day]
+    );
+
+    res.json(result.rows[0]);
+  } catch (error) {
+    res.status(500).json(
+      { error: 'Database error' }
+    );
   }
 });
 

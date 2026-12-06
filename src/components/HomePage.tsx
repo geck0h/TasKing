@@ -1,6 +1,6 @@
 import StatsShowcase from './StatsShowcase';
 import { Separator } from '@base-ui/react/separator';
-import { Bar, BarChart, PieChart, Pie,  XAxis } from "recharts"
+import { Bar, BarChart, PieChart, Pie,  XAxis } from 'recharts';
 import { 
   ChartContainer, 
   type ChartConfig, 

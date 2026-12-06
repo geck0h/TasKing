@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss()
   ],
   build: {
-    outDir: "dist/frontend/",
+    outDir: 'dist/frontend/',
     emptyOutDir: true
   }
 });
