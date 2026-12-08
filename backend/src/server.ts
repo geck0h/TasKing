@@ -16,8 +16,12 @@ app.use(express.json());
 app.use('/api/tasks', tasksRouter);
 app.use(express.static(frontendPath));
 
-app.get('/{*splat}', (_, res) => {
+app.get('/', (_, res) => {
   res.sendFile(path.join(frontendPath, 'index.html'));
+});
+
+app.get('/{*splat}', (_, res) => {
+  res.send('<h1>Nothing to find here ;)</h1>')
 });
 
 app.listen(port, () => {
