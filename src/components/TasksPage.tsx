@@ -14,13 +14,13 @@ import {
 import { useState, useEffect } from 'react';
 import { IoCheckmarkCircleSharp, IoCloseCircle, IoPencil } from 'react-icons/io5';
 
-interface task {
+type Task = {
   name: string,
   is_checked: boolean,
   day: string
 }
 
-const week: {day: string, tasks?: task[]}[] = [
+const week: {day: string, tasks?: Task[]}[] = [
   { day: 'Monday' },
   { day: 'Tuesday' },
   { day: 'Wednesday' },
@@ -31,22 +31,22 @@ const week: {day: string, tasks?: task[]}[] = [
 ];
 
 const TasksPage = () => {
-  const [groupedTasks, setGroupedTasks] = useState<{day: string, tasks?: task[]}[]>(week);
+  const [groupedTasks, setGroupedTasks] = useState<{day: string, tasks?: Task[]}[]>(week);
 
   useEffect(() => {
     fetch('http://localhost:8080/api/tasks')
       .then(response => response.json())
-      .then(data => mapTasks(data as task[]))
+      .then(data => mapTasks(data as Task[]))
       .catch(error => console.error('ERROR:', error));
   }, []);
 
-  function determineCompletion(tasks: task[]): number {
+  function determineCompletion(tasks: Task[]): number {
     const completedTasksCount = tasks.filter(task => task.is_checked === true).length;
     const totalTasksCount = tasks.length;
     return (completedTasksCount / totalTasksCount) * 100;
   }
 
-  function mapTasks(tasks: task[]): void {
+  function mapTasks(tasks: Task[]): void {
     const newTasks = week.map(({ day }) => ({
       day,
       tasks: tasks.filter(task => task.day === day)
@@ -54,7 +54,7 @@ const TasksPage = () => {
     setGroupedTasks(newTasks);
   }
 
-  async function postTaskStatus({ name, is_checked, day }: task): Promise<void> {
+  async function postTaskStatus({ name, is_checked, day }: Task): Promise<void> {
     const response = await fetch('http://localhost:8080/api/tasks', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
