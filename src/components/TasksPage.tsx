@@ -1,4 +1,5 @@
 import { Card, CardContent } from '../shadcn/components/ui/card';
+import TaskInputField from './TaskInputField';
 import {
   Carousel,
   CarouselContent,
@@ -11,7 +12,7 @@ import {
   ProgressLabel,
   ProgressValue,
 } from '../shadcn/components/ui/progress';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { IoCheckmarkCircleSharp, IoCloseCircle, IoPencil } from 'react-icons/io5';
 
 type Task = {
@@ -30,10 +31,11 @@ const week: {day: string, tasks?: Task[]}[] = [
   { day: 'Sunday' }
 ];
 
-
 const TasksPage = () => {
   const [groupedTasks, setGroupedTasks] = useState<{day: string, tasks?: Task[]}[]>(week);
-  const [addFieldSelection, setAddFieldSelection] = useState<boolean>(false);
+  const [addFieldSelected, setAddFieldSelected] = useState<boolean>(false);
+
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     fetch('http://localhost:8080/api/tasks')
@@ -41,6 +43,11 @@ const TasksPage = () => {
       .then(data => mapTasks(data as Task[]))
       .catch(error => console.error('ERROR:', error));
   }, []);
+
+  useEffect(() => {
+    if(addFieldSelected) 
+      inputRef.current?.focus();
+  }, [addFieldSelected]);
 
   function determineCompletion(tasks: Task[]): number {
     const completedTasksCount = tasks.filter(task => task.is_checked === true).length;
@@ -110,7 +117,9 @@ const TasksPage = () => {
                       </li>))}
                       <li className='pt-8 text-lg'>
                         <div className='inline-flex justify-start items-end w-full h-12'>
-                          <span className='flex-1 border-b border-transparent hover:border-muted transition-[border] duration-100 text-muted-foreground text-center '>Add task</span>
+                          <TaskInputField 
+                            className='flex-1 border-b border-transparent hover:border-muted transition-[border] duration-100 text-muted-foreground text-center'
+                          />
                         </div>
                       </li>
                     </ul>
