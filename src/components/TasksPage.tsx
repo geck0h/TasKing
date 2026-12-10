@@ -30,8 +30,10 @@ const week: {day: string, tasks?: Task[]}[] = [
   { day: 'Sunday' }
 ];
 
+
 const TasksPage = () => {
   const [groupedTasks, setGroupedTasks] = useState<{day: string, tasks?: Task[]}[]>(week);
+  const [addFieldSelection, setAddFieldSelection] = useState<boolean>(false);
 
   useEffect(() => {
     fetch('http://localhost:8080/api/tasks')
@@ -95,7 +97,7 @@ const TasksPage = () => {
                     <ul className='h-10/12 w-full overflow-y-auto scrollbar-none'>
                       {(tasks === undefined) ? '' : tasks.map((task, idx) => (
                       <li key={idx} className='py-4 border-b text-lg'>
-                        <div className='inline-flex justify-start items-center w-[90%]'>
+                        <div className='inline-flex justify-start items-center w-[90%] h-12'>
                           <button 
                             className='cursor-pointer'
                             onClick={async () => postTaskStatus(task)}
@@ -106,11 +108,12 @@ const TasksPage = () => {
                           className='float-right cursor-pointer'
                         ><IoPencil className='w-5 h-5' /></button>
                       </li>))}
+                      <li className='pt-8 text-lg'>
+                        <div className='inline-flex justify-start items-end w-full h-12'>
+                          <span className='flex-1 border-b border-transparent hover:border-muted transition-[border] duration-100 text-muted-foreground text-center '>Add task</span>
+                        </div>
+                      </li>
                     </ul>
-                    <div className='flex justify-around'>
-                      <button className='w-1/3 h-10 rounded-2xl bg-accent text-lg text-accent-foreground'>Add task</button>
-                      <button className='w-1/3 h-10 rounded-2xl bg-destructive text-lg text-accent-foreground'>Delete task</button>
-                    </div>
                   </CardContent>
                 </Card>
               </div>
