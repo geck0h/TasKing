@@ -119,6 +119,7 @@ const TasksPage = () => {
                         <div className='inline-flex justify-start items-end w-full h-12'>
                           <TaskInputField 
                             className='flex-1 border-b border-transparent hover:border-muted transition-[border] duration-100 text-muted-foreground text-center'
+                            day={day}
                           />
                         </div>
                       </li>

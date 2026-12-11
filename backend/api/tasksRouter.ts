@@ -30,9 +30,28 @@ router.patch('/', async (req, res) => {
 
     res.json(result.rows[0]);
   } catch (error) {
-    res.status(500).json(
-      { error: 'Database error' }
+    res.status(500).json({
+     error: 'Database error' 
+    });
+  }
+});
+
+router.put('/', async (req, res) => {
+  const { name, is_checked, day } = req.body;
+  
+  try {
+    const result = await pool.query(
+      `INSERT INTO tasks(name, is_checked, day)
+       VALUES ($1, $2, $3)
+       RETURNING *`,
+      [name, is_checked, day]
     );
+
+    res.json(result.rows[0]);
+  } catch (error) {
+    res.status(500).json({
+      error: 'Database error'
+    });
   }
 });
 
