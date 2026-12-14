@@ -55,4 +55,26 @@ router.put('/', async (req, res) => {
   }
 });
 
+router.delete('/', async (req, res) => {
+  const { name, is_checked, day } = req.body;
+
+  try {
+    await pool.query(
+      `DELETE FROM tasks
+      WHERE name = $1
+      AND is_checked = $2
+      AND day = $3`,
+      [name, is_checked, day]
+    );
+
+    res.status(200).json({
+      message: 'Task deleted successfully'
+    });
+  } catch (error) {
+    res.status(500).json({
+      error: 'Database error'
+    });
+  }
+});
+
 export default router;

@@ -1,5 +1,6 @@
 import { Card, CardContent } from '../shadcn/components/ui/card';
 import TaskInputField from './TaskInputField';
+import { type Task } from '../types/Task';
 import {
   Carousel,
   CarouselContent,
@@ -13,13 +14,12 @@ import {
   ProgressValue,
 } from '../shadcn/components/ui/progress';
 import { useState, useEffect, useRef } from 'react';
-import { IoCheckmarkCircleSharp, IoCloseCircle, IoPencil } from 'react-icons/io5';
-
-type Task = {
-  name: string,
-  is_checked: boolean,
-  day: string
-}
+import { 
+  IoCheckmarkCircleSharp, 
+  IoCloseCircle, 
+  IoPencil,
+  IoCloseOutline
+ } from 'react-icons/io5';
 
 const week: {day: string, tasks?: Task[]}[] = [
   { day: 'Monday' },
@@ -88,6 +88,48 @@ const TasksPage = () => {
     );
   }
 
+  function handleAddTask(data: Task) {
+    setGroupedTasks(prev =>
+      prev.map(group =>
+        group.day === data.day
+          ? {
+              ...group,
+              tasks: [...(group.tasks ?? []), data]
+            }
+          : group
+      )
+    );
+  }
+
+  async function handleDeleteTask(data: Task) {
+    setGroupedTasks(prev =>
+      prev.map(group =>
+        group.day === data.day
+          ? {
+              ...group,
+              tasks: group.tasks?.filter(
+                task => task.name !== data.name
+              )
+            }
+          : group
+      )
+    );
+
+    const response = await fetch('http://localhost:8080/api/tasks', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: data.name,
+        is_checked: data.is_checked,
+        day: data.day
+      })
+    });
+
+    if(response.status !== 200) {
+      console.log(response);
+    }
+  }
+
   return (
     <div className='flex justify-center items-center h-screen'>
       <Carousel className='w-3/7'>
@@ -104,22 +146,29 @@ const TasksPage = () => {
                     <ul className='h-10/12 w-full overflow-y-auto scrollbar-none'>
                       {(tasks === undefined) ? '' : tasks.map((task, idx) => (
                       <li key={idx} className='py-4 border-b text-lg'>
-                        <div className='inline-flex justify-start items-center w-[90%] h-12'>
+                        <div className='inline-flex justify-start items-center w-full h-12'>
                           <button 
                             className='cursor-pointer'
                             onClick={async () => postTaskStatus(task)}
                             >{(task.is_checked) ? <IoCheckmarkCircleSharp className='w-10 h-10'/> : <IoCloseCircle className='w-10 h-10' />}</button>
                           <span className='flex-1 pl-2'>{task.name}</span>
+                          <div className='inline-flex flex-col justify-between h-12'>
+                            <button 
+                              className='cursor-pointer'
+                            ><IoPencil className='w-5 h-5 hover:text-accent' /></button>
+                            <button 
+                              className='cursor-pointer'
+                              onClick={() => handleDeleteTask(task)}
+                            ><IoCloseOutline className='w-5 h-5 hover:text-destructive' /></button>
+                          </div>
                         </div>
-                        <button 
-                          className='float-right cursor-pointer'
-                        ><IoPencil className='w-5 h-5' /></button>
                       </li>))}
                       <li className='pt-8 text-lg'>
                         <div className='inline-flex justify-start items-end w-full h-12'>
                           <TaskInputField 
-                            className='flex-1 border-b border-transparent hover:border-muted transition-[border] duration-100 text-muted-foreground text-center'
+                            className='flex-1 border-b border-transparent hover:border-muted focus:border-muted outline-none transition-[border] duration-100 text-muted-foreground text-center'
                             day={day}
+                            onAddTask={handleAddTask}
                           />
                         </div>
                       </li>
