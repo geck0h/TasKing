@@ -20,21 +20,25 @@ const TaskInputField = ({ className, day, onAddTask }: Props) => {
 
   async function handleSubmit(event: KeyboardEvent<HTMLInputElement>) {
     if(event.key === "Enter") {
+
+      const input = event.currentTarget;
+      if(!input) return;
+
+
       const response = await fetch('http://localhost:8080/api/tasks/', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: event.currentTarget.value,
+          name: input.value,
           is_checked: false,
           day: day
         })
       });
 
-      event.currentTarget.value = '';
-
-      if(response.status === 200) {
+      if(response.ok) {
         const data = await response.json();
         onAddTask(data);
+        input.value = '';
       } else {
         const error = await response.json();
         console.log(error);

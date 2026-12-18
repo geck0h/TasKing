@@ -13,7 +13,7 @@ import {
   ProgressLabel,
   ProgressValue,
 } from '../shadcn/components/ui/progress';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   IoCheckmarkCircleSharp, 
   IoCloseCircle, 
@@ -33,9 +33,6 @@ const week: {day: string, tasks?: Task[]}[] = [
 
 const TasksPage = () => {
   const [groupedTasks, setGroupedTasks] = useState<{day: string, tasks?: Task[]}[]>(week);
-  const [addFieldSelected, setAddFieldSelected] = useState<boolean>(false);
-
-  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     fetch('http://localhost:8080/api/tasks')
@@ -43,11 +40,6 @@ const TasksPage = () => {
       .then(data => mapTasks(data as Task[]))
       .catch(error => console.error('ERROR:', error));
   }, []);
-
-  useEffect(() => {
-    if(addFieldSelected) 
-      inputRef.current?.focus();
-  }, [addFieldSelected]);
 
   function determineCompletion(tasks: Task[]): number {
     const completedTasksCount = tasks.filter(task => task.is_checked === true).length;
@@ -88,7 +80,7 @@ const TasksPage = () => {
     );
   }
 
-  function handleAddTask(data: Task) {
+  function handleAddTask(data: Task): void {
     setGroupedTasks(prev =>
       prev.map(group =>
         group.day === data.day
@@ -101,7 +93,7 @@ const TasksPage = () => {
     );
   }
 
-  async function handleDeleteTask(data: Task) {
+  async function handleDeleteTask(data: Task): Promise<void> {
     setGroupedTasks(prev =>
       prev.map(group =>
         group.day === data.day
@@ -155,6 +147,7 @@ const TasksPage = () => {
                           <div className='inline-flex flex-col justify-between h-12'>
                             <button 
                               className='cursor-pointer'
+                              onClick={() => console.log('edit')}
                             ><IoPencil className='w-5 h-5 hover:text-accent' /></button>
                             <button 
                               className='cursor-pointer'
