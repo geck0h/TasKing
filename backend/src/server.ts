@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import tasksRouter from '../api/tasksRouter';
+import usersRouter from '../api/usersRouter';
 
 const app = express();
 const port = 8080;
@@ -14,6 +15,7 @@ const frontendPath = path.resolve(__dirname, '../frontend');
 
 app.use(express.json());
 app.use('/api/tasks', tasksRouter);
+app.use('/api/users', usersRouter);
 app.use(express.static(frontendPath));
 
 app.get('/{*splat}', (_, res) => {
@@ -21,5 +23,5 @@ app.get('/{*splat}', (_, res) => {
 });
 
 app.listen(port, () => {
-  console.log('Server running on port 8080');
+  console.log(`Server running on port ${port}`);
 });

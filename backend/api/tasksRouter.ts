@@ -1,9 +1,25 @@
 import express from 'express';
 import pool from '../src/db';
+import cron from 'node-cron';
 
 const router = express.Router();
 
 router.use(express.json());
+
+cron.schedule('0 0 * * *', async () => {
+  await pool.query(
+    `UPDATE users
+    SET lifetime_tasks_completed = lifetime_tasks_completed + (
+      SELECT COUNT(is_checked) FROM tasks
+      WHERE is_checked = TRUE
+    );`
+  );
+
+  await pool.query(
+    `UPDATE tasks
+     SET is_checked = FALSE;`
+  );  
+});
 
 router.get('/', async (_, res) => {
   try {
@@ -61,9 +77,9 @@ router.delete('/', async (req, res) => {
   try {
     await pool.query(
       `DELETE FROM tasks
-      WHERE name = $1
-      AND is_checked = $2
-      AND day = $3`,
+       WHERE name = $1
+       AND is_checked = $2
+       AND day = $3`,
       [name, is_checked, day]
     );
 
