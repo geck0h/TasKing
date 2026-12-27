@@ -37,13 +37,9 @@ const pie = [
   { name: 'Incomplete', value: 104 }
 ];
 
-const user_default: Pairs = {
-  name: 'default string',
-  lifetime_tasks_completed: 0
-}
 
 const HomePage = () => {
-  const [userStats, setUserStats] = useState<Pairs>(user_default);
+  const [userStats, setUserStats] = useState<Pairs | null>(null);
   const [weeklyCompletedTasksCount, setWeeklyCompletedTasksCount] = useState<number>(0);
 
   useEffect(() => {
@@ -73,7 +69,7 @@ const HomePage = () => {
           <div className='pt-5 h-1/2'>
             <StatsShowcase pairs={
               {
-                lifetime_tasks_completed: userStats.lifetime_tasks_completed, 
+                lifetime_tasks_completed: userStats!.lifetime_tasks_completed, 
                 completed_tasks_this_week: weeklyCompletedTasksCount,
                 favourite_task: 'Eat breakfast',
                 most_improved_task: 'Drink 2l water',
