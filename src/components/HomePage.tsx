@@ -1,5 +1,6 @@
 import StatsShowcase from './StatsShowcase';
 import { type Pairs } from '../types/Pairs';
+import { type Task } from '../types/Task';
 import { Separator } from '@base-ui/react/separator';
 import { Bar, BarChart, PieChart, Pie,  XAxis } from 'recharts';
 import { 
@@ -42,12 +43,20 @@ const user_default: Pairs = {
 }
 
 const HomePage = () => {
-  const [user, setUser] = useState<Pairs>(user_default);
+  const [userStats, setUserStats] = useState<Pairs>(user_default);
+  const [weeklyCompletedTasksCount, setWeeklyCompletedTasksCount] = useState<number>(0);
 
   useEffect(() => {
     fetch('http://localhost:8080/api/users/')
       .then(response => response.json())
-      .then(data => setUser(data))
+      .then(data => setUserStats(data as Pairs))
+      .catch(error => console.error('ERROR:', error));
+  }, []);
+
+  useEffect(() => {
+    fetch('http://localhost:8080/api/tasks')
+      .then(response => response.json() as unknown as Task[])
+      .then(data => setWeeklyCompletedTasksCount(data.filter(task => task.is_checked).length))
       .catch(error => console.error('ERROR:', error));
   }, []);
 
@@ -58,12 +67,18 @@ const HomePage = () => {
           <div className='flex flex-col items-center justify-evenly h-1/2'>
             <div className='w-30 h-30 bg-amber-200 rounded-full' />
             <span className='font-bold text-3xl'>
-              {/*@ts-ignore*/}
-              {(user == null) ? 'not logged in' : user.username}
+              filler
             </span>
           </div>
           <div className='pt-5 h-1/2'>
-            <StatsShowcase pairs={user} />
+            <StatsShowcase pairs={
+              {
+                lifetime_tasks_completed: userStats.lifetime_tasks_completed, 
+                completed_tasks_this_week: weeklyCompletedTasksCount,
+                favourite_task: 'Eat breakfast',
+                most_improved_task: 'Drink 2l water',
+              } as Pairs
+            } />
           </div>
         </div>
         <Separator 

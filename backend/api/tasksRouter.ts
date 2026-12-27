@@ -6,18 +6,20 @@ const router = express.Router();
 
 router.use(express.json());
 
-cron.schedule('0 0 * * *', async () => {
+cron.schedule('0 0 * * 0', async () => {
   await pool.query(
-    `UPDATE users
-    SET lifetime_tasks_completed = lifetime_tasks_completed + (
+    `UPDATE user_stats
+     SET lifetime_tasks_completed = lifetime_tasks_completed + (
       SELECT COUNT(is_checked) FROM tasks
       WHERE is_checked = TRUE
+      AND user_id = 1
     );`
   );
 
   await pool.query(
     `UPDATE tasks
-     SET is_checked = FALSE;`
+     SET is_checked = FALSE
+     WHERE user_id = 1;`
   );  
 });
 

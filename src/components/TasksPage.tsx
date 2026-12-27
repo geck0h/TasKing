@@ -8,11 +8,10 @@ import {
 } from '../shadcn/components/ui/progress';
 import { useState, useEffect } from 'react';
 import { 
-  IoCheckmarkCircleSharp, 
-  IoCloseCircle, 
+  IoCheckmark,
   IoPencil,
   IoCloseOutline
- } from 'react-icons/io5';
+} from 'react-icons/io5';
 
 const week: {day: string, tasks?: Task[]}[] = [
   { day: 'Monday' },
@@ -26,7 +25,7 @@ const week: {day: string, tasks?: Task[]}[] = [
 
 const TasksPage = () => {
   const [groupedTasks, setGroupedTasks] = useState<{day: string, tasks?: Task[]}[]>(week);
-  const [selectedDay, setSelectedDay] = useState('Monday');
+  const [selectedDay, setSelectedDay] = useState(new Date().toLocaleDateString('en-US', {weekday: 'long'}));
 
   useEffect(() => {
     fetch('http://localhost:8080/api/tasks')
@@ -134,20 +133,19 @@ const TasksPage = () => {
                   </ProgressLabel>
                   <ProgressValue className="text-sm" />
                 </Progress>
-                <ul className="h-10/12 w-full overflow-y-auto scrollbar-none">
+                <ul className="h-11/12 w-full overflow-y-auto scrollbar-none">
                   {tasks?.map((task, idx) => (
-                    <li key={idx} className="py-4 border-b border-muted text-lg">
-                      <div className="inline-flex justify-start items-center w-full h-12">
+                    <li key={idx} className="shrink-0 py-4 border-b border-muted text-lg">
+                      <div className="flex justify-start items-center w-full h-12">
                         <button
-                          className="cursor-pointer"
+                          className="w-10 h-10 cursor-pointer"
                           onClick={() => postTaskStatus(task)}
                         >
-                          {task.is_checked
-                            ? <IoCheckmarkCircleSharp className="w-10 h-10" />
-                            : <IoCloseCircle className="w-10 h-10" />
-                          }
+                          <div className={`flex items-center justify-center w-full h-full rounded-xl border-2 border-muted ${task.is_checked && 'bg-muted/20'}`}>
+                            {task.is_checked && <IoCheckmark className='w-7 h-7'/>}
+                          </div>
                         </button>
-                        <span className="flex-1 pl-2">
+                        <span className={`flex-1 pl-2 ${task.is_checked && 'text-muted line-through'}`}>
                           {task.name}
                         </span>
                         <div className="inline-flex flex-col justify-between h-12">

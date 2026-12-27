@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import tasksRouter from '../api/tasksRouter';
-import usersRouter from '../api/usersRouter';
+import usersRouter from '../api/userStatsRouter';
 
 const app = express();
 const port = 8080;

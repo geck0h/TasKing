@@ -6,12 +6,12 @@ const router = express.Router();
 router.get('/', async (_req, res) => {
   try {
     const data = await pool.query(
-      `SELECT * FROM users;`  
+      `SELECT * FROM user_stats;`  
     );  
     
     res.json(data.rows[0]);
   } catch (error) {
-    console.log(error);
+    res.json({ error: error });
   }
 });
 
