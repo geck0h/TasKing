@@ -179,15 +179,15 @@ const TasksPage = () => {
             </Card>
           ))}
       </div>
-      <div className="flex flex-col gap-2 items-center p-2 border border-border rounded-lg bg-l1-background">
+      <div className="flex flex-col gap-2 items-center p-2 border rounded-xl bg-l1-background">
         {groupedTasks.map(({ day }) => (
           <button
             key={day}
             onClick={() => setSelectedDay(day)}
-            className={`flex items-center justify-center size-16 rounded-lg cursor-pointer transition-colors
+            className={`flex items-center justify-center size-16 rounded-lg cursor-pointer
               ${selectedDay === day
                 ? 'bg-accent text-accent-foreground'
-                : 'bg-l2-background hover:bg-muted/20'
+                : 'hover:bg-muted/20'
               }`}
           >
             {day.slice(0, 3)}

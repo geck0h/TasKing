@@ -69,7 +69,7 @@ const HomePage = () => {
           <div className='pt-5 h-1/2'>
             <StatsShowcase pairs={
               {
-                lifetime_tasks_completed: userStats!.lifetime_tasks_completed, 
+                lifetime_tasks_completed: userStats ? userStats.lifetime_tasks_completed : 0, 
                 completed_tasks_this_week: weeklyCompletedTasksCount,
                 favourite_task: 'Eat breakfast',
                 most_improved_task: 'Drink 2l water',
