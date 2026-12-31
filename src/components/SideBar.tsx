@@ -3,7 +3,7 @@ import {
   IoHome,
   IoCheckmarkDoneCircle 
 } from 'react-icons/io5';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 type Page = 'home' | 'tasks';
 
@@ -12,9 +12,20 @@ const navItems = [
   { path: "/tasks", icon: IoCheckmarkDoneCircle },
 ];
 
-const SideBar = () => {
-  const [selectedPage, setSelectedPage] = useState<Page>('home');
+const selectedPageCookie = decodeURIComponent(
+  document.cookie
+    .split('; ')
+    .find(cookie => cookie.startsWith('selectedPage='))
+    ?.split('=')[1] ?? 'home'
+);
 
+const SideBar = () => {
+  const [selectedPage, setSelectedPage] = useState<Page>(selectedPageCookie as Page);
+
+  useEffect(() => {
+    document.cookie = `selectedPage=${selectedPage}`;
+  }, [selectedPage]);
+  
   return(
     <div className='absolute flex flex-col gap-2 right-8 top-1/2 -translate-y-1/2 h-auto w-auto p-2 rounded-2xl border bg-l1-background'>
       {navItems.map(({ path, icon: Icon }) => (

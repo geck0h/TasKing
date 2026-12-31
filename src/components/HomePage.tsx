@@ -29,7 +29,7 @@ const chartData = [
   { day: "Fri", prevWeek: 209, bestWeek: 130 },
   { day: "Sat", prevWeek: 214, bestWeek: 140 },
   { day: "Sun", prevWeek: 254, bestWeek: 120 }
-];
+]; // Temporary filler data, will be fetched from the db
 
 
 const pie = [
