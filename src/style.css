@@ -37,7 +37,7 @@
 }
 
 :root {
-  --background: oklch(0.13 0 0);
+  --background: oklch(0.15 0 0);
   --l1-background: oklch(0.18 0 0);
   --l2-background: oklch(0.24 0 0);
   --foreground: oklch(1 0 0);
