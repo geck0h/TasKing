@@ -25,7 +25,7 @@ const TaskInputField = ({ className, day, onAddTask }: Props) => {
       if(!input) return;
 
 
-      const response = await fetch('http://localhost:8080/api/tasks/', {
+      const response = await fetch('/api/tasks/', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

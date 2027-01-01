@@ -43,14 +43,14 @@ const HomePage = () => {
   const [weeklyCompletedTasksCount, setWeeklyCompletedTasksCount] = useState<number>(0);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/users/')
+    fetch('/api/users/')
       .then(response => response.json())
       .then(data => setUserStats(data as Pairs))
       .catch(error => console.error('ERROR:', error));
   }, []);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/tasks')
+    fetch('/api/tasks')
       .then(response => response.json() as unknown as Task[])
       .then(data => setWeeklyCompletedTasksCount(data.filter(task => task.is_checked).length))
       .catch(error => console.error('ERROR:', error));

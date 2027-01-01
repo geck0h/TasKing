@@ -28,7 +28,7 @@ const TasksPage = () => {
   const [selectedDay, setSelectedDay] = useState(new Date().toLocaleDateString('en-US', {weekday: 'long'}));
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/tasks')
+    fetch('/api/tasks')
       .then(response => response.json())
       .then(data => mapTasks(data as Task[]))
       .catch(error => console.error('ERROR:', error));
@@ -49,7 +49,7 @@ const TasksPage = () => {
   }
 
   async function postTaskStatus({ name, is_checked, day }: Task): Promise<void> {
-    const response = await fetch('http://localhost:8080/api/tasks', {
+    const response = await fetch('/api/tasks', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -100,7 +100,7 @@ const TasksPage = () => {
       )
     );
 
-    const response = await fetch('http://localhost:8080/api/tasks', {
+    const response = await fetch('/api/tasks', {
       method: 'DELETE',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
